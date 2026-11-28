@@ -59,7 +59,7 @@
       <div class="steps">
         <article class="step"><div class="num">1</div><h3>下載並解壓縮</h3><p>下載完整程式包，解壓縮後保留整個 <span class="pill">數據處理_修改版</span> 資料夾及其中的 <span class="pill">_internal</span> 子資料夾，不要只移出 EXE。</p></article>
         <article class="step"><div class="num">2</div><h3>啟動程式</h3><p>在解壓縮後的資料夾中開啟 <span class="pill">數據處理_修改版.exe</span>。程式會開啟 Origin，並顯示可選擇的處理項目。</p></article>
-        <article class="step"><div class="num">3</div><h3>選擇 TXT 數據</h3><p>按「選擇檔案執行」，選取要匯入的光譜 TXT 檔。若要建立每個波長的偏振資料及極座標圖，請一次選取完整的 111 個檔案。</p></article>
+        <article class="step"><div class="num">3</div><h3>選擇 TXT 數據</h3><p>按「選擇檔案執行」，依照你的實驗量測設定，選取完整且順序正確的光譜 TXT 檔案。</p></article>
         <article class="step"><div class="num">4</div><h3>輸入波長並完成</h3><p>Origin 顯示前處理圖表後，輸入波長種類數量（1–20）及各波長。完成後會建立對應工作表和每個波長 3 張極座標圖。</p></article>
       </div>
     </section>
@@ -80,7 +80,7 @@
       <h2>檔案與數據需求</h2>
       <ul>
         <li>輸入檔案為光譜 TXT，檔案需包含 <span class="pill">&gt;&gt;&gt;&gt;&gt;Begin Spectral Data&lt;&lt;&lt;&lt;&lt;</span> 標記，並在標記後提供波長與強度兩欄數值。</li>
-        <li>偏振資料需有 37 個角度、每個角度 3 筆數據，共 111 個 TXT 檔；最後 3 筆無偏振原始數據不會用於偏振分組。</li>
+        <li>請依實際量測的角度間隔與資料排列方式選取檔案。極座標輸出會依程式目前的角度設定整理；若量測間隔不同，圖表格式可能需要配合調整。</li>
         <li>輸入波長範圍為 400–900 nm，且不能重複；請依工作表內實際存在的波長值輸入。</li>
         <li>程式會控制 Origin 建立工作表與圖表，請先確認 OriginPro 可正常啟動。</li>
       </ul>
@@ -90,7 +90,7 @@
       <h2>常見狀況</h2>
       <ul>
         <li><strong>提示找不到波長：</strong>請確認波長已出現在 400–900 nm 工作表中，再輸入該表的實際數值。</li>
-        <li><strong>提示檔案數量不符：</strong>偏振分組需要 111 個 TXT 檔，請確認 37 個角度的每組 3 筆檔案都有選取。</li>
+        <li><strong>提示檔案數量不符：</strong>請確認所選資料與實際量測組數及程式目前支援的資料排列方式相符。</li>
         <li><strong>程式無法啟動或未建立 Origin 圖表：</strong>確認已安裝 OriginPro，且解壓縮後沒有把 EXE 與 <span class="pill">_internal</span> 資料夾分開。</li>
       </ul>
     </section>
