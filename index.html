@@ -45,7 +45,7 @@
       <h1>整理光譜數據，<br>在 Origin 建立圖表</h1>
       <p class="lead">匯入光譜 TXT 檔，產生 400–900 nm 數據、極值對比圖，以及依指定波長整理的偏振極座標圖。</p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/Meng0325Meng/spectroscopy-data-processor/releases/download/2026-11-28/spectroscopy-data-processor.zip">下載完整程式包（ZIP）</a>
+        <a class="button primary" href="https://github.com/Meng0325Meng/spectroscopy-data-processor/releases/latest/download/spectroscopy-data-processor.zip">下載完整程式包（ZIP）</a>
         <a class="button secondary" href="https://github.com/Meng0325Meng/spectroscopy-data-processor">查看程式碼</a>
       </div>
     </div>
@@ -58,20 +58,21 @@
       <h2>快速開始</h2>
       <div class="steps">
         <article class="step"><div class="num">1</div><h3>下載並解壓縮</h3><p>下載完整程式包，解壓縮後保留整個 <span class="pill">數據處理_修改版</span> 資料夾及其中的 <span class="pill">_internal</span> 子資料夾，不要只移出 EXE。</p></article>
-        <article class="step"><div class="num">2</div><h3>啟動程式</h3><p>在解壓縮後的資料夾中開啟 <span class="pill">數據處理_修改版.exe</span>。程式會開啟 Origin，並顯示可選擇的處理項目。</p></article>
+        <article class="step"><div class="num">2</div><h3>啟動並選擇處理項目</h3><p>在資料夾中開啟 <span class="pill">數據處理_修改版.exe</span>。可選擇是否挑出指定波長數據、是否繪製極座標圖，以及需要的前處理圖表。</p></article>
         <article class="step"><div class="num">3</div><h3>選擇 TXT 數據</h3><p>按「選擇檔案執行」，依照你的實驗量測設定，選取完整且順序正確的光譜 TXT 檔案。</p></article>
-        <article class="step"><div class="num">4</div><h3>輸入波長並完成</h3><p>Origin 顯示前處理圖表後，輸入波長種類數量（1–20）及各波長。完成後會建立對應工作表和每個波長 3 張極座標圖。</p></article>
+        <article class="step"><div class="num">4</div><h3>輸入波長並完成</h3><p>若選擇波長數據或極座標圖，Origin 顯示前處理圖表後，輸入波長種類數量（1–20）及各波長。勾選極座標圖時，程式會一併整理所需的波長工作表。</p></article>
       </div>
     </section>
 
     <section id="details">
       <h2>詳細使用說明</h2>
       <ol>
-        <li>打開程式後，可勾選是否建立原始全光譜、極值運算表和前處理圖表；400–900 nm 工作表會用於後續分析。</li>
+        <li>打開程式後，可分別選擇是否建立原始全光譜、極值運算表、前處理圖表、指定波長工作表及極座標圖；400–900 nm 工作表會用於後續分析。</li>
         <li>選取需要處理的 TXT 檔後，程式會將光譜數據匯入 Origin，並建立所選的表格和圖表。</li>
-        <li>在「輸入波長並建立 X1/Y1」視窗中，先填波長種類數量，再按「更新欄位」，輸入每個波長（單位 nm）。</li>
+        <li>在「輸入波長並整理數據」視窗中，先填波長種類數量，再按「更新欄位」，輸入每個波長（單位 nm）。</li>
         <li>輸入的波長必須存在於 400–900 nm 數據中。若找不到，程式會提示最接近的波長，並讓你重新輸入。</li>
-        <li>每個波長會建立一張數據工作表及 3 張極座標圖，分別對應「無磁場」、「反向磁場」和「正向磁場」。</li>
+        <li>勾選「挑出指定波長數據」會建立波長工作表；勾選極座標圖時，每個波長會另外建立 3 張圖。</li>
+        <li>極座標圖標題使用英文標示磁場狀態：No Magnetic Field、Reverse Magnetic Field、Forward Magnetic Field。</li>
         <li>所有步驟完成後，數據會保留在 Origin 專案中，處理程式會自行關閉。</li>
       </ol>
     </section>
@@ -99,7 +100,7 @@
       <h2>下載與原始碼</h2>
       <p>完整包包含可執行程式和必要檔案。若要查看 Python 原始碼或版本更新，請前往公開的 GitHub 儲存庫。</p>
       <div class="actions">
-        <a class="button primary" style="background:#1769aa;color:white" href="https://github.com/Meng0325Meng/spectroscopy-data-processor/releases/download/2026-11-28/spectroscopy-data-processor.zip">再次下載完整程式包</a>
+        <a class="button primary" style="background:#1769aa;color:white" href="https://github.com/Meng0325Meng/spectroscopy-data-processor/releases/latest/download/spectroscopy-data-processor.zip">再次下載完整程式包</a>
         <a class="button" style="border:1px solid #b8c8d8" href="https://github.com/Meng0325Meng/spectroscopy-data-processor">前往 GitHub 儲存庫</a>
       </div>
       <p class="small">如遇到無法下載或操作問題，請回報使用的 Windows 版本、OriginPro 版本和畫面上的錯誤訊息。</p>

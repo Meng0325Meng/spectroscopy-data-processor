@@ -208,9 +208,14 @@ def export_to_origin(file_paths, opts, app_root):
             add_inplot_title(gl2, "Spectral Contrast Analysis of the CrPS₄", 410, 0.67)
             graph2.show = True
 
+        # 極座標圖需要先建立指定波長的數據工作表；若兩項後續處理皆未選，直接結束。
+        if not (opts.get("opt_wavelength", True) or opts.get("opt_polar", True)):
+            app_root.destroy()
+            return
+
         # 先完成資料匯入並顯示圖表，再讓使用者查看圖表後選擇波長數量並輸入波長。
         wave_win = tk.Toplevel(app_root)
-        wave_win.title("輸入波長並建立 X1/Y1")
+        wave_win.title("輸入波長並整理數據")
         wave_win.geometry("430x330")
         wave_win.configure(bg="#f2f2f2")
         tk.Label(
@@ -372,38 +377,44 @@ def export_to_origin(file_paths, opts, app_root):
 
                     # 每個波長的 X2/Y2、X3/Y3、X4/Y4 各自建立 θ(X)-r(Y) 極座標線加符號圖。
                     wave_tag = f"{target:g}".replace(".", "p")
-                    field_states = {
-                        2: "無磁場",
-                        3: "反向磁場",
-                        4: "正向磁場",
-                    }
-                    for pair_no, x_col, y_col in [(2, 3, 4), (3, 6, 7), (4, 9, 10)]:
-                        graph = op.new_graph(template="POLARTHETARLINE+SYMBOL")
-                        graph.name = f"Polar_{wave_tag}_X{pair_no}Y{pair_no}"
-                        gl = graph[0]
-                        gl.add_plot(wks_wave, coly=y_col, colx=x_col, type="?")
-                        graph.activate()
-                        # 固定以 0 為圓心基準，徑向上限按 2 為間隔調整，避免極座標變形。
-                        gl.lt_exec("layer -b polar 0;")
-                        gl.rescale()
-                        gl.set_ylim(begin=0, end=radial_max, step=2)
-                        gl.lt_exec("layer.y.showlabel=0; layer.y2.showlabel=0;")
-                        try: gl.label("yl").remove()
-                        except: pass
-                        try: gl.label("Legend").remove()
-                        except: pass
-                        chart_title = (
-                            f"Polarization-Dependent Transmission at "
-                            f"{actual_wavelength:.3f} nm ({field_states[pair_no]})"
-                        )
-                        gl.lt_exec(
-                            f'label -p 50 4 -j 1 -n PolarTitle "{chart_title}"; '
-                            "PolarTitle.fsize=12;"
-                        )
-                        graph.show = True
+                    if opts.get("opt_polar", True):
+                        field_states = {
+                            2: "No Magnetic Field",
+                            3: "Reverse Magnetic Field",
+                            4: "Forward Magnetic Field",
+                        }
+                        for pair_no, x_col, y_col in [(2, 3, 4), (3, 6, 7), (4, 9, 10)]:
+                            graph = op.new_graph(template="POLARTHETARLINE+SYMBOL")
+                            graph.name = f"Polar_{wave_tag}_X{pair_no}Y{pair_no}"
+                            gl = graph[0]
+                            gl.add_plot(wks_wave, coly=y_col, colx=x_col, type="?")
+                            graph.activate()
+                            # 固定以 0 為圓心基準，徑向上限按 2 為間隔調整，避免極座標變形。
+                            gl.lt_exec("layer -b polar 0;")
+                            gl.rescale()
+                            gl.set_ylim(begin=0, end=radial_max, step=2)
+                            gl.lt_exec("layer.y.showlabel=0; layer.y2.showlabel=0;")
+                            try: gl.label("yl").remove()
+                            except: pass
+                            try: gl.label("Legend").remove()
+                            except: pass
+                            chart_title = (
+                                f"Polarization-Dependent Transmission at "
+                                f"{actual_wavelength:.3f} nm ({field_states[pair_no]})"
+                            )
+                            gl.lt_exec(
+                                f'label -p 50 4 -j 1 -n PolarTitle "{chart_title}"; '
+                                "PolarTitle.fsize=12;"
+                            )
+                            graph.show = True
+                completion = []
+                if opts.get("opt_wavelength", True):
+                    completion.append(f"已建立 {len(targets)} 張指定波長工作表")
+                if opts.get("opt_polar", True):
+                    completion.append(f"已建立 {len(targets) * 3} 張極座標圖")
                 messagebox.showinfo(
                     "完成",
-                    f"已建立 {len(targets)} 張波長工作表，以及 {len(targets) * 3} 張 X2/Y2–X4/Y4 極座標圖。",
+                    "；".join(completion) or "處理完成。",
                     parent=wave_win
                 )
                 wave_win.destroy()
@@ -411,8 +422,13 @@ def export_to_origin(file_paths, opts, app_root):
             except Exception as e:
                 messagebox.showerror("建立 X1/Y1 失敗", f"建立工作表時發生錯誤：\n{e}", parent=wave_win)
 
+        submit_text = (
+            "建立波長工作表與極座標圖"
+            if opts.get("opt_polar", True)
+            else "挑出指定波長數據"
+        )
         tk.Button(
-            wave_win, text="建立波長工作表與極座標圖", font=("微軟正黑體", 10, "bold"),
+            wave_win, text=submit_text, font=("微軟正黑體", 10, "bold"),
             bg="#4CAF50", fg="white", cursor="hand2", command=create_x1y1
         ).pack(pady=12)
 
@@ -493,6 +509,8 @@ def open_file_dialog():
             "opt_calc": var_calc.get(),
             "opt_g1": var_g1.get(),
             "opt_g2": var_g2.get(),
+            "opt_wavelength": var_wavelength.get(),
+            "opt_polar": var_polar.get(),
         }
         export_to_origin(selected_files, opts, root)
 
@@ -500,7 +518,7 @@ def open_file_dialog():
 if __name__ == "__main__":
     root = tk.Tk()
     root.title("MLD 光譜自動化處理工具")
-    root.geometry("450x450")
+    root.geometry("530x590")
     root.configure(bg="#f2f2f2") 
 
     title_label = tk.Label(root, text="Origin 模組化自動處理系統", font=("微軟正黑體", 16, "bold"), bg="#f2f2f2", fg="#333333")
@@ -525,7 +543,7 @@ if __name__ == "__main__":
         if not var_calc.get(): var_g2.set(False)
 
     frame = tk.Frame(root, bg="#f2f2f2")
-    frame.pack(anchor="w", padx=70)
+    frame.pack(anchor="w", padx=50)
 
     tk.Checkbutton(frame, text="[數據] 建立「原始全光譜」工作表", variable=var_full, font=("微軟正黑體", 10), bg="#f2f2f2", cursor="hand2").pack(anchor="w", pady=2)
     tk.Checkbutton(frame, text="[數據] 建立「400-900nm」區段工作表", variable=var_filter, font=("微軟正黑體", 10), bg="#f2f2f2", cursor="hand2", command=on_filter_check).pack(anchor="w", pady=2)
@@ -535,6 +553,33 @@ if __name__ == "__main__":
 
     tk.Checkbutton(frame, text="[圖表] 繪製 400-900nm 彩虹光譜圖 (Graph 1)", variable=var_g1, font=("微軟正黑體", 10, "bold"), fg="#2b5c8f", bg="#f2f2f2", cursor="hand2", command=on_g1_check).pack(anchor="w", pady=2)
     tk.Checkbutton(frame, text="[圖表] 繪製極值對比折線圖 (Graph 2)", variable=var_g2, font=("微軟正黑體", 10, "bold"), fg="#d9534f", bg="#f2f2f2", cursor="hand2", command=on_g2_check).pack(anchor="w", pady=2)
+
+    tk.Frame(frame, height=2, bd=1, relief="sunken").pack(fill="x", pady=8)
+    var_wavelength = tk.BooleanVar(value=True)
+    var_polar = tk.BooleanVar(value=True)
+
+    def on_wavelength_check():
+        if not var_wavelength.get():
+            var_polar.set(False)
+
+    def on_polar_check():
+        if var_polar.get():
+            var_wavelength.set(True)
+
+    tk.Checkbutton(
+        frame, text="[數據] 挑出指定波長數據（建立波長工作表）",
+        variable=var_wavelength, font=("微軟正黑體", 10, "bold"), fg="#2b5c8f",
+        bg="#f2f2f2", cursor="hand2", command=on_wavelength_check
+    ).pack(anchor="w", pady=2)
+    tk.Checkbutton(
+        frame, text="[圖表] 繪製指定波長的極座標圖（每波長 3 張）",
+        variable=var_polar, font=("微軟正黑體", 10, "bold"), fg="#8055a5",
+        bg="#f2f2f2", cursor="hand2", command=on_polar_check
+    ).pack(anchor="w", pady=2)
+    tk.Label(
+        frame, text="極座標圖需要波長數據；勾選極座標圖時會一併整理波長工作表。",
+        font=("微軟正黑體", 9), bg="#f2f2f2", fg="#666666", wraplength=420, justify="left"
+    ).pack(anchor="w", pady=(0, 4))
 
     btn_frame = tk.Frame(root, bg="#f2f2f2")
     btn_frame.pack(pady=20)
