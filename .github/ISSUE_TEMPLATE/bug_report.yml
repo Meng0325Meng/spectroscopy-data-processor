@@ -1,0 +1,47 @@
+name: 問題回報
+description: 回報程式錯誤或操作問題
+title: "[問題回報] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        請勿提供個人資料、帳號資訊或未公開的實驗數據。此回報會公開顯示。
+  - type: input
+    id: app-version
+    attributes:
+      label: 程式版本
+      description: 可填你下載或執行的版本名稱。
+      placeholder: 例如：2026-12 下載版本
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows 與 OriginPro 版本
+      placeholder: 例如：Windows 11、OriginPro 2021
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何重現問題
+      description: 請列出執行步驟，以及輸入資料的大致格式。
+      placeholder: 1. 開啟程式…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 預期結果與實際結果
+      placeholder: 原本預期…；實際發生…
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 錯誤訊息或截圖
+      description: 可以拖放截圖；請遮住個人資料並移除未公開的實驗數據。
+      render: text
+    validations:
+      required: false

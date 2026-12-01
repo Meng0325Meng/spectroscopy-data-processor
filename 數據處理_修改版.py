@@ -389,22 +389,29 @@ def export_to_origin(file_paths, opts, app_root):
                             gl = graph[0]
                             gl.add_plot(wks_wave, coly=y_col, colx=x_col, type="?")
                             graph.activate()
-                            # 固定以 0 為圓心基準，徑向上限按 2 為間隔調整，避免極座標變形。
+                            # 固定以 0 為圓心基準、保持完整圓形比例；徑向刻度每 2 單位一格。
                             gl.lt_exec("layer -b polar 0;")
                             gl.rescale()
                             gl.set_ylim(begin=0, end=radial_max, step=2)
-                            gl.lt_exec("layer.y.showlabel=0; layer.y2.showlabel=0;")
+                            # 英數刻度與圖中標題統一使用 Times New Roman。
+                            # X/Y 軸在此極座標圖中分別代表角度/徑向值；保留網格但隱藏徑向數值。
+                            gl.lt_exec(
+                                "layer.x.label.font=font(Times New Roman); "
+                                "layer.y.label.font=font(Times New Roman); "
+                                "layer.x.label.pt=12; layer.y.label.pt=12; "
+                                "layer.y.showlabel=0; layer.y2.showlabel=0;"
+                            )
                             try: gl.label("yl").remove()
                             except: pass
                             try: gl.label("Legend").remove()
                             except: pass
                             chart_title = (
                                 f"Polarization-Dependent Transmission at "
-                                f"{actual_wavelength:.3f} nm ({field_states[pair_no]})"
+                                f"{actual_wavelength:.3f} nm\\n({field_states[pair_no]})"
                             )
                             gl.lt_exec(
-                                f'label -p 50 4 -j 1 -n PolarTitle "{chart_title}"; '
-                                "PolarTitle.fsize=12;"
+                                f'label -p 50 4 -j 1 -sa -n PolarTitle "{chart_title}"; '
+                                "PolarTitle.font=font(Times New Roman); PolarTitle.fsize=12;"
                             )
                             graph.show = True
                 completion = []
